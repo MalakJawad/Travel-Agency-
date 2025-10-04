@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title> Images</title>
+  
+<style>
+:root {
+  --c2: #004a6a;
+}
+
+body {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, serif;
+  font-size: 18px;
+  background: grey;
+}
+body * {
+  box-sizing: border-box;
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  padding-top: 60px;
+}
+.gallery:before, .gallery:after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid #fff;
+  border-width: 0 0 3px 3px;
+  transform: rotate(45deg);
+  left: 15px;
+  top: 11px;
+  border-radius: 2px;
+  opacity: 0.5;
+  animation: hide-s 2s ease 6s 1;
+  animation-fill-mode: forwards;
+}
+.gallery:after {
+  left: inherit;
+  right: 15px;
+  transform: rotate(-135deg);
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  width: calc(100% - 45px);
+  height: 36px;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  animation: letter-s 2s ease 0s 3 alternate, hide-s 2s ease 6s 1;
+  animation-fill-mode: backwards, forwards;
+  opacity: 0.5;
+}
+.resizer:before, .resizer:after {
+  content: "";
+  position: absolute;
+  width: calc(50% - 125px);
+  border-bottom: 4px dotted #fff;
+  margin-left: 20px;
+  top: 18px;
+  left: 0;
+  animation: lines-s 2s ease 0s 3 alternate;
+}
+.resizer:after {
+  right: 15px;
+  left: inherit;
+  margin-right: 7px;
+}
+
+@keyframes letter-s {
+  0% {
+    letter-spacing: 8px;
+  }
+  100% {
+    letter-spacing: 1px;
+  }
+}
+@keyframes lines-s {
+  0% {
+    width: calc(50% - 175px);
+  }
+  100% {
+    width: calc(50% - 125px);
+  }
+}
+@keyframes hide-s {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+.item {
+  width: calc(236px - 20px);
+  height: calc(456px - 20px);
+  height: 50vh;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 15px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0px 2px 3px 1px #0006;
+}
+.item:before {
+  font-size: 30px;
+  line-height: 50px;
+  padding-left: 10px;
+  mix-blend-mode: exclusion;
+  border-radius: 15px;
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, #fffd, #fff0 20%, #fff0 70%, #fffd);
+  opacity: 1;
+  transition: opacity 0.65s ease 0s;
+  box-sizing: border-box;
+}
+.item:after {
+  content: "";
+  background-color: #fff9;
+  opacity: 0.6;
+  top: 0;
+  bottom: 0;
+  left: -100%;
+  position: absolute;
+  width: 5vmin;
+  box-shadow: 0 0 10vmin 2.5vmin #fff;
+  transform: skew(-20deg);
+  transition: all 0.25s ease;
+}
+.item:hover:before {
+  opacity: 0;
+  transition: opacity 0.65s ease 0s;
+}
+.item:hover:after {
+  left: 400px;
+  transition: left 0.5s ease 0s;
+}
+
+.item:nth-child(1) {
+  background-image: url(https://i.pinimg.com/originals/01/37/51/01375172ce01a59bbe81b4340d62c9d1.jpg);
+}
+
+.item:nth-child(2) {
+  background-image: url(https://th.bing.com/th/id/R.831761ac0b045aa5b66e0476e7bcc0f7?rik=ef%2bUWtfOrzSWRQ&riu=http%3a%2f%2fwww.obelisk.co3.jp%2fnational_museum.jpg&ehk=tr3nK5op6T7keVLYvoIWLmssW6zGGHmrVP4Bh7q%2bUiQ%3d&risl=&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(3) {
+  background-image: url(https://image.shutterstock.com/image-photo/mohammad-alamin-mosque-city-centre-260nw-1538344067.jpg);
+}
+
+.item:nth-child(4) {
+  background-image: url(https://th.bing.com/th/id/OIP.YqKyVxVddIg00PaPimyZKAHaEo?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(5) {
+  background-image: url(https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/94/38/f0/photo4jpg.jpg?w=1200&h=1200&s=1);
+}
+
+.item:nth-child(6) {
+  background-image: url(https://th.bing.com/th/id/R.e6541c8556fd435cdf683e0e1ff9ec63?rik=Yp5dhPA9xLaNCQ&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(7) {
+  background-image: url(https://th.bing.com/th/id/OIP.IDAHBjwPSko2avPH5QBQIgHaFB?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(8) {
+  background-image: url(https://th.bing.com/th/id/OIP.EdN-c5TxWWMP0rSCDKcQpgHaHa?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(9) {
+  background-image: url(https://th.bing.com/th/id/R.6fca09d80563c153ed092fe5dce65548?rik=Z5Nro5ee7kAWog&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(10) {
+  background-image: url(https://th.bing.com/th/id/R.e0396cbd44747644eebe8b98cdd701ba?rik=a316KNvl9hfChA&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(11) {
+  background-image: url(https://mylebanonguide.com/wp-content/uploads/2022/09/byblos-1-7-2017-the-old-traditional-souks-livel-7-2-2017-6-27-34-pm-l.jpg);
+}
+
+.item:nth-child(12) {
+  background-image: url(https://th.bing.com/th/id/R.fa2a8f46c9b8997fed8be9ed8daf2f52?rik=IBxyqFIN2h8Y2w&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(13) {
+  background-image: url(https://mylebanonguide.com/wp-content/uploads/2022/09/jamesalachkar-___2327106623365369211_354997442___-.jpg);
+}
+
+.item:nth-child(14) {
+  background-image: url(https://th.bing.com/th/id/OIP.BU-sat747Prl3mmroHv-4QHaFQ?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(15) {
+  background-image: url(https://th.bing.com/th/id/OIP.QZU35bPS6xXICWA28KUuggHaFw?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(16) {
+  background-image: url(https://lebanonuntravelled.com/wp/wp-content/uploads/2017/11/20180318_125931.jpg);
+}
+
+.item:nth-child(17) {
+  background-image: url(https://th.bing.com/th/id/R.62906c5e7822fb62bbb063816b0779b6?rik=hhXy3Uo0ub0U2A&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(18) {
+  background-image: url(https://th.bing.com/th/id/R.12c1a5c95492e8e6a05720c1896a4225?rik=2O1sSrJjNEsXIg&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(19) {
+  background-image: url(https://thumbs.dreamstime.com/z/tyre-world-heritage-site-ruins-pillars-mosaic-ground-cityscape-sunset-blue-sky-background-view-135641185.jpg);
+}
+
+.item:nth-child(20) {
+  background-image: url(https://th.bing.com/th/id/OIP.4u7zmw24Nik97zYkVNMNIwHaE8?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(21) {
+  background-image: url(https://www.wadirumstillness.com/wp-content/uploads/2021/01/IMG_6723-2-scaled.jpg);
+}
+
+.item:nth-child(22) {
+  background-image: url(https://th.bing.com/th/id/R.4043fe93723901adc594cf7b590b7663?rik=gpuJIr2ahjoPnQ&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(23) {
+  background-image: url(https://th.bing.com/th/id/R.ad41ca512378d182b25d4d7d0ad0e794?rik=NZ8Ilv3t5%2bmaaA&pid=ImgRaw&r=0);
+}
+
+.item:nth-child(24) {
+  background-image: url(https://th.bing.com/th/id/OIP.tTwdi07v-NXwt2l37GKFDAHaHa?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(25) {
+  background-image: url(https://th.bing.com/th/id/OIP.fToJeWrhBouGa00gHA8i9QHaE6?rs=1&pid=ImgDetMain);
+}
+
+.item:nth-child(26) {
+  background-image: url(https://th.bing.com/th/id/OIP.qa3Wfem8AKuNkz6Eq1kvVAHaH9?rs=1&pid=ImgDetMain);
+}
+.item:nth-child(27) {
+  background-image: url(https://th.bing.com/th/id/OIP.YomFzr8SUQcnjv_kf_kE4AAAAA?rs=1&pid=ImgDetMain);
+}
+.item:nth-child(28) {
+  background-image: url(https://th.bing.com/th/id/R.91695307b3b07271e785d8f93ffb071a?rik=J4SiEBgVsICyJw&pid=ImgRaw&r=0);
+}
+.item:nth-child(29) {
+  background-image: url(https://th.bing.com/th/id/R.b8cedc083df58aec0ca0f1387203da8b?rik=vaSQb%2fu%2fGxHkDQ&pid=ImgRaw&r=0&sres=1&sresct=1);
+}
+.item:nth-child(30) {
+  background-image: url(https://th.bing.com/th/id/OIP.__z1GEYHWfFS9alQqijT5wHaD4?rs=1&pid=ImgDetMain);
+}
+
+
+
+
+/*** Card Numbers ***/
+.item:nth-child(1):before {
+  content: "1";
+}
+
+.item:nth-child(2):before {
+  content: "2";
+}
+
+.item:nth-child(3):before {
+  content: "3";
+}
+
+.item:nth-child(4):before {
+  content: "4";
+}
+
+.item:nth-child(5):before {
+  content: "5";
+}
+
+.item:nth-child(6):before {
+  content: "6";
+}
+
+.item:nth-child(7):before {
+  content: "7";
+}
+
+.item:nth-child(8):before {
+  content: "8";
+}
+
+.item:nth-child(9):before {
+  content: "9";
+}
+
+.item:nth-child(10):before {
+  content: "10";
+}
+
+.item:nth-child(11):before {
+  content: "11";
+}
+
+.item:nth-child(12):before {
+  content: "12";
+}
+
+.item:nth-child(13):before {
+  content: "13";
+}
+
+.item:nth-child(14):before {
+  content: "14";
+}
+
+.item:nth-child(15):before {
+  content: "15";
+}
+
+.item:nth-child(16):before {
+  content: "16";
+}
+
+.item:nth-child(17):before {
+  content: "17";
+}
+
+.item:nth-child(18):before {
+  content: "18";
+}
+
+.item:nth-child(19):before {
+  content: "19";
+}
+
+.item:nth-child(20):before {
+  content: "20";
+}
+.item:nth-child(21):before {
+  content: "21";
+}
+
+.item:nth-child(22):before {
+  content: "22";
+}
+
+.item:nth-child(23):before {
+  content: "23";
+}
+
+.item:nth-child(24):before {
+  content: "24";
+}
+
+.item:nth-child(25):before {
+  content: "25";
+}
+.item:nth-child(26):before {
+  content: "26";
+}
+.item:nth-child(27):before {
+  content: "27";
+}
+.item:nth-child(28):before {
+  content: "28";
+}
+.item:nth-child(29):before {
+  content: "29";
+}
+.item:nth-child(30):before {
+  content: "30";
+}
+
+
+
+
+/*** Navigation ***/
+.pagination {
+  text-align: center;
+}
+.pagination ul {
+  padding: 0 0px;
+  margin: 10px 0 0;
+  background: #fff2;
+  border-radius: 10px;
+}
+.pagination ul li {
+  display: inline;
+  display: inline-flex;
+  margin: 5px;
+  color: #fff;
+}
+
+.pagination li a {
+  padding: 10px;
+  background: #fffd;
+  color: var(--c2);
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.pagination li.page_link a:hover {
+  background: var(--c2);
+  color: #fff;
+}
+
+.pagination li.active_page a {
+  background: var(--c2);
+  color: #fff;
+}
+
+.pagination li > span {
+  font-weight: bold;
+  font-size: 15px;
+  top: -4px;
+  position: relative;
+}
+
+.pagination li a span {
+  min-width: 20px;
+  display: inline-block;
+}
+
+.pagination li.page_link.active_page.active a {
+  cursor: default;
+}
+
+li.previous_link a, li.next_link a,
+li.first_link a, li.last_link a {
+  background: #fff0;
+  /* border: 2px solid #fff; */
+  color: #fff0;
+  display: block;
+  padding: 10px 12px;
+}
+
+li.previous_link a:before, li.next_link a:before,
+li.first_link a:before, li.last_link a:before {
+  content: "";
+  border: 2px solid #fff;
+  width: 12px;
+  height: 12px;
+  display: block;
+  position: absolute;
+  border-width: 3px 0 0 3px;
+  transform: rotate(-45deg);
+  margin-top: 3px;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+li.next_link a:before,
+li.last_link a:before {
+  transform: rotate(135deg);
+  margin-left: -3px;
+}
+
+li.first_link a:before, li.last_link a:before {
+  filter: drop-shadow(5px 5px 0 #fff);
+  margin-left: 0px;
+}
+
+li.previous_link a:hover, li.next_link a:hover,
+li.first_link a:hover, li.last_link a:hover {
+  background: var(--c2);
+  border-color: var(--c2);
+}
+
+li.no_more.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+li.page_link.first.active_page.active a {
+  cursor: default;
+}
+
+@media screen and (orientation: landscape) and (max-width: 800px) {
+  .pagination ul {
+    margin-top: 20px;
+  }
+
+  .resizer {
+    top: 5px;
+  }
+
+  .gallery:before, .gallery:after {
+    top: 16px;
+  }
+}
+</style>
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="gallery">
+  <div class="resizer">RESIZE SCREEN</div>
+  <div class="items">
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    
+  </div>
+  <div class="pagination"></div>
+</div>
+
+  <script src='https://cdn.josetxu.com/js/pure-pajinate.es5.min.js'></script>
+<script>
+let itms = 6; // itemsPerPage
+let stpg = 1; // startPage
+let pltd = 4; // pageLinksToDisplay
+let winw = window.innerWidth; 
+
+function optionsByWindowSize() {
+	winw = window.innerWidth;
+	if (winw > 1600) { itms = 6; stpg = 1; pltd = 4; }
+	else if (winw > 1230) { itms = 5; stpg = 2; pltd = 4; }
+	else if (winw > 980) { itms = 4; stpg = 3; pltd = 4; }
+	else if (winw > 750) { itms = 3; stpg = 4; pltd = 4; }
+	else if (winw > 510) { itms = 2; stpg = 5; pltd = 4; }
+	else { itms = 1; stpg = 6; pltd = 1; }
+}
+
+function reportWindowSize() {
+	optionsByWindowSize();
+	//purePajination Script - START
+	if (document.readyState === "complete") {
+		var gallery = new purePajinate({ 
+			containerSelector: '.items', 
+			itemSelector: '.items > div', 
+			navigationSelector: '.pagination',
+			/*wrapAround: true,*/ 
+			pageLinksToDisplay: pltd,
+			showFirstLast: true,
+			navLabelPrev: '&nbsp;&nbsp;&nbsp;',
+			navLabelNext: '&nbsp;&nbsp;&nbsp;',
+			navLabelFirst: '&nbsp;&nbsp;&nbsp;',
+			navLabelLast: '&nbsp;&nbsp;&nbsp;',
+			itemsPerPage: itms,
+			startPage: stpg
+		});
+	} 
+}
+
+document.onreadystatechange = reportWindowSize;				
+window.onresize = reportWindowSize;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcelona City</title>
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #D1510A;
+            --secondary-color: #923A06;
+            --background-color: #FBFAF9;
+            --text-color: #595959;
+            --border-radius: 8px;
+        }
+
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            font-family: 'STIX Two Text', sans-serif;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: var(--primary-color);
+            padding: 10px 0;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            position: relative;
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* City Card Styles */
+        .city-card {
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .city-card img {
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+
+        .city-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .city-card p {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+
+        .city-card .places-to-visit {
+            margin-bottom: 10px;
+        }
+
+        .city-card .places-to-visit strong {
+            color: var(--primary-color);
+        }
+
+        /* Form Styles */
+        .form-container {
+            display: none;
+            width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f9f9f9;
+        }
+
+        .form-box form {
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .form-box label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-box input[type="text"],
+        .form-box input[type="url"],
+        .form-box select,
+        .form-box textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        .form-box textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-box input[type="text"]:focus,
+        .form-box input[type="url"]:focus,
+        .form-box select:focus,
+        .form-box textarea:focus {
+            border-color: #008080;
+        }
+
+        .form-box button[type="submit"] {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .form-box button[type="submit"]:hover {
+            background-color: #005353;
+        }
+
+        .container h2 {
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#">Cities</a>
+                <ul>
+                    <li><a href="#" onclick="displayCities()">Display Cities</a></li>
+                    <li><a href="#" onclick="toggleAddForm()">Add New City</a></li>
+                    <li><a href="#" onclick="toggleRemoveForm()">Remove City</a></li>
+                    <li><a href="#" onclick="searchCity()">Search Cities</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div class="container" id="main-container">
+        
+    </div>
+ <!-- Form for Adding a New City -->
+    <div class="form-container" id="add-form">
+        <h2>Add New City</h2>
+        <div class="form-box">
+            <form id="Addform" onsubmit="addCity(event)">
+                <label for="city-name">City Name:</label>
+                <input type="text" id="city-name" placeholder="Enter city name..." required>
+                <label for="city-pop">City Population:</label>
+                <input type="text" id="city-pop" placeholder="Enter city population..." required>
+                <label for="country-name">Country Name:</label>
+                <input type="text" id="country-name" placeholder="Enter country name..." required>
+                <label for="places-tovisit">Places To Visit:</label>
+                <input type="text" id="places-tovisit" placeholder="Enter places to visit (separated by commas)..." required>
+                <label for="city-image">Image URL:</label>
+                <input type="url" id="city-image" placeholder="Enter image URL (e.g., https://www.example.com/oxford.jpg)">
+                <button type="submit">Add City</button>
+            </form>
+        </div>
+    </div>
+    <!-- Form for Removing a City -->
+    <div class="form-container" id="remove-form">
+        <h2>Remove City</h2>
+        <div class="form-box">
+            <form id="Removeform" onsubmit="removeCity(event)">
+                <label for="remove-city-name">City Name:</label>
+                <input type="text" id="remove-city-name" placeholder="Enter city name..." required>
+                <button type="submit">Remove City</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Sample JSON array for cities
+        let cities = [
+           {
+    "name": "Barceloneta",
+    "country": "Spain",
+    "population": "Approximately 15,000",
+    "places_to_visit": [
+        "Barceloneta Beach",
+        "Port Vell",
+        "Maremagnum",
+        "Barceloneta Market",
+        "Museum of the History of Catalonia",
+        "W Hotel Barcelona"
+    ],
+    "image_url": "https://th.bing.com/th/id/OIP.1MCC34Y-RCzqnKgVjtiZtQHaE6?rs=1&pid=ImgDetMain"
+  
+}
+,
+            {
+    "name": "El Raval",
+    "country": "Spain",
+    "population": "Approximately 47,000",
+    "places_to_visit": [
+        "MACBA - Museu d'Art Contemporani de Barcelona",
+        "La Boqueria Market",
+        "Palau Güell",
+        "Sant Pau del Camp",
+        "Carrer de Joaquín Costa",
+        "Raval Cultural"
+    ],
+    "image_url": "https://th.bing.com/th/id/OIP.OvuvnqdnsUEe11dryk1fUwHaE8?rs=1&pid=ImgDetMain"
+}
+,
+            {
+    "name": "Gràcia",
+    "country": "Spain",
+    "population": "Approximately 120,000",
+    "places_to_visit": [
+        "Park Güell",
+        "Casa Vicens",
+        "Plaça del Sol",
+        "Carrer de Verdi",
+        "Plaça de la Vila de Gràcia",
+        "Mercat de la Llibertat"
+    ],
+    "image_url": "https://th.bing.com/th/id/R.ef0370e08a2edee39d82ff7cd12eae80?rik=fL%2bJZzwNZSJ3pg&pid=ImgRaw&r=0"
+}
+
+        ];
+
+        function displayCities() {
+            let container = document.getElementById("main-container");
+            let html = "<h2>Cities</h2><ul>";
+            cities.forEach(city => {
+                html += `<li class="city-card"><h2>${city.name}</h2><p>Population: ${city.population}</p><p>Country: ${city.country}</p><p class="places-to-visit">Places to Visit: ${city.places_to_visit.join(", ")}</p><img src="${city.image_url}" alt="${city.name} Image" width="200"></li>`;
+            });
+            html += "</ul>";
+            container.innerHTML = html;
+        }
+
+        // Function to toggle the visibility of the add city form
+        function toggleAddForm() {
+            let formContainer = document.getElementById("add-form");
+            formContainer.style.display = (formContainer.style.display === "none") ? "block" : "none";
+        }
+
+        // Function to toggle the visibility of the remove city form
+        function toggleRemoveForm() {
+            let formContainer = document.getElementById("remove-form");
+            formContainer.style.display = (formContainer.style.display === "none") ? "block" : "none";
+        }
+
+        function addCity(event) {
+            event.preventDefault(); // Prevent form submission
+            let cityName = document.getElementById("city-name").value;
+            let population = document.getElementById("city-pop").value;
+            let country = document.getElementById("country-name").value;
+            let placesToVisit = document.getElementById("places-tovisit").value.split(",");
+            let imageUrl = document.getElementById("city-image").value;
+
+            // Validate required fields
+            if (!cityName || !population || !country || !placesToVisit || !imageUrl) {
+                alert("Please fill all required fields.");
+                return;
+            }
+
+            cities.push({
+                "name": cityName,
+                "country": country,
+                "population": population,
+                "places_to_visit": placesToVisit,
+                "image_url": imageUrl
+            });
+            displayCities();
+        }
+
+        function removeCity(event) {
+            event.preventDefault(); // Prevent form submission
+            let cityName = document.getElementById("remove-city-name").value;
+            let index = cities.findIndex(city => city.name.toLowerCase() === cityName.toLowerCase());
+            if (index !== -1) {
+                cities.splice(index, 1);
+                alert(`"${cityName}" has been removed from the list.`);
+            } else {
+                alert(`"${cityName}" is not found in the list.`);
+            }
+            displayCities();
+        }
+
+        function searchCity() {
+            let cityName = prompt("Enter the city name to search:");
+            let foundCities = cities.filter(city => city.name.toLowerCase().includes(cityName.toLowerCase()));
+            if (foundCities.length > 0) {
+                let container = document.getElementById("main-container");
+                let html = "<h2>Search Results</h2><ul>";
+                foundCities.forEach(city => {
+                    html += "<li>" + city.name + " - Population: " + city.population + " - Country: " + city.country + " - Places to Visit: " + city.places_to_visit.join(", ") + "<br><img src='" + city.image_url + "' alt='" + city.name + "' width='200'></li>";
+                });
+                html += "</ul>";
+                container.innerHTML = html;
+            } else {
+                alert(`No city found with name "${cityName}".`);
+            }
+        }
+    </script>
+</body>
+</html>

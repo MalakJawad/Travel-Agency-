@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WanderWise</title>
+  
+
+  <style data-tag="reset-style-sheet">
+    html {
+      line-height: 1.15;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+    }
+
+    p,
+    li,
+    ul,
+    pre,
+    div,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    figure,
+    blockquote,
+    figcaption {
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      background-color: transparent;
+    }
+
+    button,
+    input,
+    optgroup,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    button,
+    select {
+      text-transform: none;
+    }
+
+    button,
+    [type="button"],
+    [type="reset"],
+    [type="submit"] {
+      -webkit-appearance: button;
+    }
+
+    button::-moz-focus-inner,
+    [type="button"]::-moz-focus-inner,
+    [type="reset"]::-moz-focus-inner,
+    [type="submit"]::-moz-focus-inner {
+      border-style: none;
+      padding: 0;
+    }
+
+    button:-moz-focus,
+    [type="button"]:-moz-focus,
+    [type="reset"]:-moz-focus,
+    [type="submit"]:-moz-focus {
+      outline: 1px dotted ButtonText;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    input {
+      padding: 2px 4px;
+    }
+
+    img {
+      display: block;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+  </style>
+  <style data-tag="default-style-sheet">
+    html {
+      font-family: Poppins;
+      font-size: 16px;
+    }
+
+    body {
+      font-weight: 400;
+      font-style: normal;
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: normal;
+      line-height: 1.55;
+      color: var(--dl-color-gray-black);
+      background-color: var(--dl-color-gray-white);
+
+      fill: var(--dl-color-gray-black);
+    }
+
+
+ /* CSS Variables */
+        :root {
+            --primary-color: #D1510A;
+            --secondary-color: #923A06;
+            --background-color: #FBFAF9;
+            --text-color: #595959;
+            --border-radius: 8px;
+        }
+
+        /* Form Styles */
+        .form-container {
+            display: block; /* Change from "none" to "block" to make it visible */
+            width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: var(--background-color);
+        }
+
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .form-container label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        .form-container textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-container input[type="text"]:focus,
+        .form-container input[type="email"]:focus,
+        .form-container textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-container button[type="submit"] {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .form-container button[type="submit"]:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .container h3 {
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: var(--text-color);
+            font-weight: bold;
+            text-align: center;
+        }
+
+       .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+         .form-group label,
+         .form-group input,
+         .form-group textarea {
+            width: 100%;
+              }
+
+ /* Search and Filter Css */
+
+.search-filter-container {
+  margin-bottom: 20px;
+}
+
+.search-filter-container input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: #f8f8f8;
+  transition: border-color 0.3s ease-in-out;
+  outline: none; /* Remove default outline */
+}
+.search-filter-container input[type="text"]:focus {
+  border-color: #D1510A; /* Change border color on focus */
+  background-color: #fff; /* Change background color on focus */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Add shadow on focus */
+}
+
+ /* For responsiveness */
+/* For small screens */
+@media only screen and (max-width: 600px) {
+  /* CSS rules for small screens */
+}
+
+/* For medium screens */
+@media only screen and (min-width: 601px) and (max-width: 1024px) {
+  /* CSS rules for medium screens */
+}
+
+/* For large screens */
+@media only screen and (min-width: 1025px) {
+  /* CSS rules for large screens */
+}
+
+
+
+  </style>
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+    data-tag="font" />
+</head>
+
+<body>
+  <link rel="stylesheet" href="style.css" />
+  <div>
+    <link href="index.css" rel="stylesheet" />
+    <div class="landing-page-container">
+      <div class="landing-page-top-container">
+        <nav data-role="Header" class="landing-page-navbar">
+          <h1>WanderWisdom</h1>
+          <div class="landing-page-right-side">
+            <div class="landing-page-links-container"><a href="#home" class="landing-page-link">Home</a>
+                                                      <a a href="#about" class="landing-page-text">About</a>
+           <a href="#contact" 
+              class="landing-page-link01">Contact Us</a>
+                 <a href="help center.html"
+                target="_blank" class="landing-page-link02">Help Center</a>
+            </div>
+
+            <a href="#main-section" class="landing-page-link03">
+              <div class="solid-button-container"><button class="solid-button-button button Button"><span>Explore
+                    places</span></button></div>
+            </a>
+          </div>
+
+
+
+          <div class="landing-page-mobile-menu">
+            <div class="landing-page-nav">
+              <div class="landing-page-top">
+                <h1>WanderWisdom</h1>
+                <div class="landing-page-close-menu"><svg class="landing-page-icon03">
+                    <path <div class="landing-page-right-side1">
+                      <a href="#main-section" class="landing-page-link04">
+                        <div class="solid-button-container"><button
+                            class="solid-button-button button Button"><span>Explore places</span></button></div>
+                      </a></div>
+              </div>
+
+              <div class="landing-page-follow-container"><span class="landing-page-text05">Follow us on </span>
+                <div class="landing-page-icons-container"><a href="https://instagram.com" target="_blank"
+                    class="landing-page-link05"><svg class="landing-page-icon05">
+                    </svg></a><a href="https://facebook.com" target="_blank" class="landing-page-link06"><svg
+                      class="landing-page-icon07">
+                    </svg></a><a href="https://twitter.com" target="_blank" class="landing-page-link07"><svg
+                      class="landing-page-icon09">
+                    </svg></a></div>
+              </div>
+            </div>
+        </nav>
+        <div class="landing-page-hero">
+          <div class="landing-page-content-container">
+            <h1 class="Heading landing-page-text06" id="home">Country Tour</h1>
+            <h2 class="Subheading landing-page-subheading">Travel Brings Power and Love Back Into Your Life</h2><br /></span>
+                      </div>
+        </div>
+      </div>
+                                        <div class="landing-page-main" >
+        <h1 style="text-align: center;"  id="about">About Us</h1>
+                  <p><span>Welcome to , WanderWise your ultimate destination for hassle-free travel planning and unforgettable adventures!
+At WanderWise, we believe that every journey should be filled with excitement, discovery, and seamless experiences. Whether you're a seasoned traveler or embarking on your first adventure, we're here to make your trip planning process as smooth as possible.
+Our mission is simple: to inspire, guide, and empower you to explore the world with confidence. We understand that each traveler is unique, with different preferences, interests, and budgets. That's why we've curated a collection of the best destinations, accommodations, and activities to suit every taste and style.
+</span></p></div>
+
+
+
+<!-- Link to Card Pagination Page -->
+     <div class="card-pagination-link">
+      <a href="Card Pagination.html" class="button">View Card Pagination</a>
+    </div>
+  </div>
+
+<br>
+<br>
+<br>
+ 
+<div class="search-filter-container">
+  <input type="text" id="searchInput" placeholder="Search for a country...">
+</div>
+
+<script>
+  // JavaScript for filtering countries based on search input
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const placeCardContainers = document.querySelectorAll('.place-card-container');
+
+    searchInput.addEventListener('input', function () {
+      const searchTerm = searchInput.value.toLowerCase();
+
+      placeCardContainers.forEach(function (container) {
+        const countryName = container.querySelector('.place-card-text span').textContent.toLowerCase();
+        const displayStyle = countryName.includes(searchTerm) ? 'block' : 'none';
+        container.style.display = displayStyle;
+      });
+    });
+  });
+</script>
+
+
+
+
+
+      <div id="main-section" class="landing-page-main">
+        <h1>Discover Your Dream Destinations</h1><span class="landing-page-text12">Browse through our collection of
+          popular destinations.</span>
+        <div class="landing-page-cards-container">
+          <div id="lebanon-section" class="place-card-container"><img alt="image"
+              src="https://i.redd.it/9kc1t6ey3gy41.jpg"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>Lebanon</span></span><span
+                class="place-card-text1"><span>Lebanon, located in the Middle East, has a rich history and vibrant culture .
+            Despite its struggles, it remains a resilient nation with a diverse population and a strong sense of identity..</span></span>
+              <div class="outline-button-container"><a href="Lebanon.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a></div>
+            </div>
+          </div>
+          <div id="jordan-section" class="place-card-container"><img alt="image"
+              src="https://th.bing.com/th/id/R.edcfea720e0f87ad643449066496c3c8?rik=dtST8Y%2fZExfHAA&pid=ImgRaw&r=0"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>Jordan</span></span><span
+                class="place-card-text1"><span>Jordan, a country in the Middle East, boasts a rich history and diverse cultural heritage.  
+                                            It maintains a resilient spirit and a commitment to stability and progress...</span></span>
+              <div class="outline-button-container"><a href="Jordan.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a></div>
+            </div>
+          </div>
+          <div id="egypt-section" class="place-card-container"><img alt="image"
+              src="https://th.bing.com/th/id/OIP.l7dYe42ptITanMsWHA8GjgHaDN?rs=1&pid=ImgDetMain"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>Egypt</span></span><span
+                class="place-card-text1"><span>Egypt, renowned for its ancient civilization and cultural treasures such as
+                                         the pyramids and temples along the Nile, showcases a vibrant and diverse cultural landscape...</span></span>
+              <div class="outline-button-container"><a href="Egypt.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a></div>
+            </div>
+          </div>
+          <div id="paris-section" class="place-card-container"><img alt="image"
+              src="https://th.bing.com/th/id/OIP.bEg5XhSih4FVsV1_ezqgKwHaEK?rs=1&pid=ImgDetMain"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>Paris</span></span><span
+                class="place-card-text1"><span>Paris, known as the "City of Light," captivates visitors with its iconic landmarks such as the Eiffel Tower, Notre-Dame Cathedral,
+                 and Louvre Museum, offering a wealth of cultural and artistic experiences...</span></span>
+              <div class="outline-button-container"><a href="Paris.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a></div>
+            </div>
+          </div>
+          <div id="london-section" class="place-card-container"><img alt="image"
+              src="https://th.bing.com/th/id/R.fbcd2df2cb17007c7eef568a29a29b65?rik=7AD6GOnw76%2bicA&pid=ImgRaw&r=0"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>London</span></span><span
+                class="place-card-text1"><span>London, a vibrant metropolis steeped in history and culture, offers a dynamic blend of modernity and tradition.
+                With its iconic landmarks, London is a global hub for creativity, innovation, and multiculturalism,
+                        making it a captivating destination for visitors and a beloved home for its residents...</span></span>
+              <div class="outline-button-container"><a href="London.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a></div>
+            </div>
+          </div>
+          <div  id="barcelona-section" class="place-card-container"><img alt="image"
+              src="https://images.unsplash.com/photo-1564221710304-0b37c8b9d729?ixlib=rb-1.2.1&amp;q=85&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;h=1000"
+              class="place-card-image" />
+            <div class="place-card-container1"><span class="place-card-text"><span>Barcelona</span></span><span
+                class="place-card-text1"><span>Barcelona, nestled on the northeastern coast of Spain, is renowned for its unique architecture.
+ This vibrant city  offers a delightful fusion of historic landmarks, sandy beaches, and culinary delights...
+</span></span>
+             <div class="outline-button-container">
+      <a href="Barcelona.html#main-container" class="outline-button-button button Button"><span>Discover place</span></a>
+    </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+<!-- contact form -->
+    <div class="form-container" id=contact>
+        <h3>Contact Us</h3>
+        <form>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name..." required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email..." required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" placeholder="Enter your message..." rows="5" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="feedback">Feedback:</label>
+                <textarea id="feedback" placeholder="Enter your feedback..." rows="5" required></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+
+
+
+
+
+
+
+      <div class="landing-page-footer">
+        <div class="landing-page-menu">
+          <h1>Travel</h1>
+          <div class="landing-page-links-container2">
+            
+               
+            <div class="landing-page-container2" >
+                 <a  href="#about" class="landing-page-text">About us</a>
+<a href="help center.html">FAQ</a>
+<a href="#contact"  class="landing-page-link15">Contact Us</a></div>
+          </div>
+          <div class="landing-page-follow-container1"><span class="landing-page-text13">Follow us on </span>
+            <div class="landing-page-icons-container1"><a href="https://instagram.com" target="_blank"
+                class="landing-page-link16"><svg viewBox="0 0 877.7142857142857 1024"
+                  class="landing-page-icon11">
+                </svg></a><a href="https://facebook.com" target="_blank" class="landing-page-link17"><svg
+                  class="landing-page-icon13">
+                </svg></a><a href="https://twitter.com" target="_blank" class="landing-page-link18"><svg
+                  class="landing-page-icon15">
+                </svg></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer="" src="https://unpkg.com/@teleporthq/teleport-custom-scripts"></script>
+</body>
+
+</html>
